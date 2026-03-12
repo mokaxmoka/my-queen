@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة ليك يا إيثو ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align:center;
+  color:white;
+  overflow-y:auto; /* تمكين التمرير */
+}
+
+h1{
+  margin-top:40px;
+  font-size:24px;
+}
+
+.message{
+  width:90%;
+  max-width:600px;
+  margin:30px auto 20px auto;
+  font-size:18px;
+  line-height:1.6;
+  padding:20px;
+  background:rgba(0,0,0,0.2);
+  border-radius:15px;
+  display:none;
+}
+
+.gallery{
+  margin:20px auto;
+  display:none;
+}
+
+#slide{
+  width:90%;
+  max-width:300px;
+  height:auto;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+  transition: opacity 0.5s ease-in-out;
+}
+
+#startBtn{
+  font-size:50px;
+  background:none;
+  border:none;
+  color:red;
+  cursor:pointer;
+  margin-top:50px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform: scale(1);}
+  50%{transform: scale(1.3);}
+}
+
+button.restart{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+  display:none;
+}
+
+button.restart:hover{
+  background:#ff1f4b;
+}
+
+.heart{
+  position:fixed;
+  bottom:-10px;
+  color:red;
+  animation: float 5s linear infinite;
+  font-size:20px;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>إلى غاليتي وسند زماني – إيثار ❤️</h1>
+
+<button id="startBtn">❤️ اضغطي هنا</button>
+
+<div class="message" id="text"></div>
+
+<div class="gallery">
+<img id="slide" src="1.jpg">
+</div>
+
+<button class="restart" onclick="playMusic()">🔄 إعادة تشغيل الأغنية</button>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+let message = `حبيبي…
+يمكن الكلمات ما تقدر توصف كل الشعور الجواي،
+لكن حبيت أعمل ليك حاجة بسيطة تذكرك قد شنو إنتي غالية عندي.
+
+وجودك في حياتي ما كان صدفة،
+إنتي النور البخلي أيامي أجمل،
+والراحة البلقاها لما أتكلم معاك.
+
+كل لحظة معاك بتخليني متأكد إنو وجودك في حياتي نعمة كبيرة.
+وجودك بديني احساس بالأمان
+لأنني أعرف أنك معي في كل حاجة.
+
+انا بحبك لدرجة تفوق تصوري وبعرف ان الحب براه عمرو ما كان كافي 
+بس بوعدك دايما بحاول اكون الانسان البستحق وجودو جنبك.
+ودايما حافضل اقول ليك انا معاك وحاستمر في محاولاتي اني اكون سبب سعادتك 
+لانك ما بس حبيبة...
+انتي السند
+الراحة
+الأمان
+
+ومستعد كل لحظة اكون بأكد ليك انك نعمة علي من نعم ربي
+انا ممتن ليها شديد.
+
+شكراً لأنك إيثار…
+وسند زماني،
+وأجمل حاجة حصلت لي ❤️
+
+❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+
+بحبك وحأفضل احبك لحدي اخر لحظة في عمري ❤️
+`;
+
+let i=0;
+const textDiv = document.getElementById("text");
+const song = document.getElementById("song");
+
+function typeWriter(){
+  if(i < message.length){
+    textDiv.innerHTML += message.charAt(i);
+    i++;
+    let delay = message.charAt(i-1) === '\n' ? 300 : 100;
+    setTimeout(typeWriter, delay);
+  }
+}
+
+let images = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"];
+let index=0;
+
+function startSlides(){
+  document.querySelector(".gallery").style.display = "block";
+  setInterval(()=>{
+    const slide = document.getElementById("slide");
+    slide.style.opacity = 0;
+    setTimeout(()=>{
+      index++;
+      if(index >= images.length){ index=0; }
+      slide.src = images[index];
+      slide.style.opacity = 1;
+    },500);
+  },3000);
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  heart.style.opacity = Math.random()*0.7 + 0.3;
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},5000);
+}
+
+setInterval(createHeart,400);
+
+document.getElementById("startBtn").addEventListener('click', function(){
+  this.style.display = "none";
+  textDiv.style.display = "block";
+  document.querySelector(".restart").style.display = "inline-block";
+  document.querySelector(".gallery").style.display = "block";
+
+  song.play();
+  typeWriter();
+  startSlides();
+});
+
+function playMusic(){
+  song.currentTime = 0;
+  song.play();
+}
+</script>
+
+</body>
+</html>
